@@ -1,0 +1,99 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "automerge": false,
+  "packageRules": [
+    {
+      "matchManagers": ["cargo"],
+      "matchDatasources": ["crate"],
+      "matchDepTypes": ["dependencies", "dev-dependencies", "build-dependencies", "workspace.dependencies"],
+      "matchPackageNames": ["!cargo", "!rustc", "!rustup"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "Rust crates"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchDatasources": ["npm"],
+      "matchDepTypes": ["dependencies", "devDependencies", "optionalDependencies"],
+      "matchPackageNames": ["!node", "!npm", "!pnpm", "!yarn", "!bun", "!typescript", "!@yarnpkg/cli"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "npm packages"
+    },
+    {
+      "matchManagers": ["pub"],
+      "matchDatasources": ["dart"],
+      "matchDepTypes": ["dependencies", "dev_dependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "Dart packages"
+    },
+    {
+      "matchManagers": ["pep621", "pep723", "pip_requirements", "pip_setup", "pipenv", "poetry", "setup-cfg", "pip-compile"],
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["!python", "!pip", "!pipenv", "!poetry", "!uv", "!hatch"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "Python packages"
+    },
+    {
+      "matchManagers": ["gomod"],
+      "matchDatasources": ["go"],
+      "matchDepTypes": ["require"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "Go modules"
+    },
+    {
+      "matchManagers": ["composer"],
+      "matchDatasources": ["packagist"],
+      "matchDepTypes": ["require", "require-dev"],
+      "matchPackageNames": ["!composer/composer"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "Composer packages"
+    },
+    {
+      "matchManagers": ["nuget"],
+      "matchDatasources": ["nuget"],
+      "matchDepTypes": ["nuget"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "NuGet packages"
+    },
+    {
+      "matchManagers": ["gradle"],
+      "matchDatasources": ["maven"],
+      "matchDepTypes": ["dependencies", "devDependencies", "test"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "JVM libraries"
+    },
+    {
+      "matchManagers": ["maven"],
+      "matchDatasources": ["maven"],
+      "matchDepTypes": ["compile", "provided", "runtime", "test", "optional"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "JVM libraries"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-tags", "github-releases"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "matchJsonata": ["$not(isVulnerabilityAlert = true) and $not(isRemediation = true)"],
+      "groupName": "GitHub Actions"
+    }
+  ]
+}
